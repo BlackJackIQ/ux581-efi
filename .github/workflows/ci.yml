@@ -24,7 +24,7 @@ jobs:
         env:
           RUSTFLAGS: "-Z unstable-options -C panic=immediate-abort -Z location-detail=none"
         run: |
-          cargo build --release --offline --target x86_64-unknown-uefi -Z build-std=core
+          cargo build --release --target x86_64-unknown-uefi -Z build-std=core
           EFI=target/x86_64-unknown-uefi/release/ux581-bootx64.efi
           file "$EFI" | grep -qi 'PE32+'
           SIZE=$(stat -c%s "$EFI")

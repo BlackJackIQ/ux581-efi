@@ -30,7 +30,7 @@ jobs:
           SIZE=$(stat -c%s "$EFI")
           echo "Built $EFI ($SIZE bytes)"
           test "$SIZE" -lt 16384
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ux581-bootx64-efi
           path: target/x86_64-unknown-uefi/release/ux581-bootx64.efi

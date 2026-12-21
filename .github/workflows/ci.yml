@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  uefi-build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: rust-src
+          targets: x86_64-unknown-uefi
+      - name: Host unit tests
+        run: cargo test --locked
+      - name: Build PE32+ UEFI bootloader (no_std, build-std=core)
+        env:
+          RUSTFLAGS: "-Z unstable-options -C panic=immediate-abort -Z location-detail=none"
+        run: |
+          cargo build --release --locked --target x86_64-unknown-uefi -Z build-std=core
+          EFI=target/x86_64-unknown-uefi/release/ux581-bootx64.efi
+          file "$EFI" | grep -qi 'PE32+'
+          SIZE=$(stat -c%s "$EFI")
+          echo "Built $EFI ($SIZE bytes)"
+          test "$SIZE" -lt 16384
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ux581-bootx64-efi
+          path: target/x86_64-unknown-uefi/release/ux581-bootx64.efi

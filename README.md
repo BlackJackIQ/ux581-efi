@@ -1,6 +1,10 @@
 # ux581-efi
 
-Minimal, zero-dependency `no_std` Rust UEFI fallback bootloader (`PE32+ EFI_APPLICATION`, ~20 KB) for **Arch Linux EFISTUB + Linux 5.8+ `EFI_LOAD_FILE2_PROTOCOL` initrd** on ASUS ZenBook Pro Duo UX581GV.
+[![CI](https://github.com/BlackJackIQ/ux581-efi/actions/workflows/ci.yml/badge.svg)](https://github.com/BlackJackIQ/ux581-efi/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/BlackJackIQ/ux581-efi)](https://github.com/BlackJackIQ/ux581-efi/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Minimal, zero-dependency `no_std` Rust UEFI fallback bootloader (`PE32+ EFI_APPLICATION`, `10 KB` / `6.1 KB .text`) for **Arch Linux EFISTUB + Linux 5.8+ `EFI_LOAD_FILE2_PROTOCOL` initrd** on ASUS ZenBook Pro Duo UX581GV. See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Design
 

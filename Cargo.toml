@@ -1,0 +1,22 @@
+[package]
+name = "ux581-efi"
+version = "0.1.0"
+edition = "2024"
+description = "Minimal zero-dependency no_std Rust UEFI fallback bootloader for Linux EFISTUB + LoadFile2 initrd"
+license = "MIT"
+
+[lib]
+name = "ux581_efi_core"
+path = "src/bootcfg.rs"
+
+[[bin]]
+name = "ux581-bootx64"
+path = "src/main.rs"
+test = false
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

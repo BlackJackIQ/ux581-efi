@@ -19,12 +19,12 @@ jobs:
           components: rust-src
           targets: x86_64-unknown-uefi
       - name: Host unit tests
-        run: cargo test --locked
+        run: cargo test --offline
       - name: Build PE32+ UEFI bootloader (no_std, build-std=core)
         env:
           RUSTFLAGS: "-Z unstable-options -C panic=immediate-abort -Z location-detail=none"
         run: |
-          cargo build --release --locked --target x86_64-unknown-uefi -Z build-std=core
+          cargo build --release --offline --target x86_64-unknown-uefi -Z build-std=core
           EFI=target/x86_64-unknown-uefi/release/ux581-bootx64.efi
           file "$EFI" | grep -qi 'PE32+'
           SIZE=$(stat -c%s "$EFI")

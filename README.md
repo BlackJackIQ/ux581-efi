@@ -19,8 +19,9 @@ Minimal, zero-dependency `no_std` Rust UEFI fallback bootloader (`PE32+ EFI_APPL
 # Run host unit tests for config parser, UTF-16LE encoder & UEFI device path layout
 cargo test
 
-# Build PE32+ UEFI binary (x86_64-unknown-uefi)
-cargo +nightly build --release --target x86_64-unknown-uefi -Z build-std=core
+# Build PE32+ UEFI binary (x86_64-unknown-uefi, -Z build-std=core + immediate-abort, 6.1 KB .text / 10 KB PE32+)
+RUSTFLAGS="-Z unstable-options -C panic=immediate-abort -Z location-detail=none" \
+  cargo +nightly build --release --target x86_64-unknown-uefi -Z build-std=core
 ```
 
 ## Related Repositories

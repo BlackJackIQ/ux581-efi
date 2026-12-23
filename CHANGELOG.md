@@ -3,6 +3,11 @@
 All notable changes to `ux581-efi` are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [Unreleased] - 2026-12-23
+
+### Fixed
+- A failed kernel start now uninstalls the initrd `LoadFile2` protocol and frees its buffers before returning to the firmware.
+
 ## [0.1.0] - 2026-12-21
 
 ### Added

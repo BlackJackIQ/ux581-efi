@@ -272,7 +272,7 @@ pub extern "efiapi" fn efi_main(image_handle: EfiHandle, st: *mut EfiSystemTable
     if rc != EFI_SUCCESS || child.is_null() {
         con_print(st, "ERR: LoadImage(kernel) failed: ");
         con_print_hex(st, rc);
-        unsafe { ((*bs).free_pool)(kern_buf) };
+        unsafe { cleanup_failed_boot(bs, initrd_handle, initrd_buf, kern_buf) };
         return rc;
     }
 
@@ -296,6 +296,17 @@ pub extern "efiapi" fn efi_main(image_handle: EfiHandle, st: *mut EfiSystemTable
     // Only reached if kernel fails to start
     con_print(st, "ERR: StartImage returned: ");
     con_print_hex(st, rc_start);
+    unsafe { cleanup_failed_boot(bs, initrd_handle, initrd_buf, kern_buf) };
+    rc_start
+}
+
+// Firmware unloads this image after we return, so the initrd handle must not outlive it.
+unsafe fn cleanup_failed_boot(
+    bs: *mut EfiBootServices,
+    initrd_handle: EfiHandle,
+    initrd_buf: *mut u8,
+    kern_buf: *mut u8,
+) {
     unsafe {
         if !initrd_handle.is_null() {
             let _ = ((*bs).uninstall_protocol_interface)(
@@ -315,7 +326,6 @@ pub extern "efiapi" fn efi_main(image_handle: EfiHandle, st: *mut EfiSystemTable
         ((*bs).free_pool)(kern_buf);
         ((*bs).stall)(5_000_000);
     }
-    rc_start
 }
 
 #[panic_handler]

@@ -30,7 +30,6 @@ RUSTFLAGS="-Z unstable-options -C panic=immediate-abort -Z location-detail=none"
 
 ## Related Repositories
 
-- [`BlackJackIQ/ux581-rs`](https://github.com/BlackJackIQ/ux581-rs)
 - [`BlackJackIQ/ux581-linux-stack`](https://github.com/BlackJackIQ/ux581-linux-stack)
 - [`BlackJackIQ/ux581-gnome-shell-51`](https://github.com/BlackJackIQ/ux581-gnome-shell-51)
 
